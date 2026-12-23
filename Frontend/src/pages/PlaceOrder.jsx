@@ -18,16 +18,21 @@ const PlaceOrder = () => {
     getCartAmount,
     delivery_fee,
     products,
+    productsLoaded,
     setCartItem,
   } = useContext(ShopContext);
-  const unavailableItems = Object.entries(cartItems).filter(([itemId, quantity]) => {
-    const product = products.find((item) => String(item._id) === String(itemId));
-    return (
-      !product ||
-      Number(quantity) > (Number(product.stock) || 0) ||
-      (Number(quantity) > 0 && (Number(product.stock) || 0) === 0)
-    );
-  });
+  const unavailableItems = productsLoaded
+    ? Object.entries(cartItems).filter(([itemId, quantity]) => {
+        const product = products.find(
+          (item) => String(item._id) === String(itemId)
+        );
+        return (
+          !product ||
+          Number(quantity) > (Number(product.stock) || 0) ||
+          (Number(quantity) > 0 && (Number(product.stock) || 0) === 0)
+        );
+      })
+    : [];
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -51,6 +56,12 @@ const PlaceOrder = () => {
     // Validate form fields
     if (Object.values(formData).some((field) => field.trim() === "")) {
       toast.error("Please fill in all required fields!");
+      setLoading(false);
+      return;
+    }
+
+    if (!productsLoaded) {
+      toast.error("Product availability is still loading. Please try again.");
       setLoading(false);
       return;
     }
@@ -276,6 +287,11 @@ const PlaceOrder = () => {
 
       {/* Cart Total & Payment */}
       <div className="mt-8 w-full sm:w-1/2 lg:w-1/3">
+        {!productsLoaded && (
+          <p className="mb-4 rounded border border-gray-300 bg-gray-50 p-3 text-sm text-gray-700">
+            Checking product availability...
+          </p>
+        )}
         {unavailableItems.length > 0 && (
           <p className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
             One or more cart quantities are unavailable. Return to your cart and
@@ -324,12 +340,20 @@ const PlaceOrder = () => {
           <div className="w-full text-end mt-8">
             <button
               type="submit"
-              disabled={loading || unavailableItems.length > 0}
+              disabled={
+                loading || !productsLoaded || unavailableItems.length > 0
+              }
               className={`bg-black text-white text-sm px-16 py-3 rounded-lg transition cursor-pointer ${
-                loading ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-800"
+                loading || !productsLoaded || unavailableItems.length > 0
+                  ? "opacity-50 cursor-not-allowed"
+                  : "hover:bg-gray-800"
               }`}
             >
-              {loading ? "Placing Order..." : "Place Order"}
+              {loading
+                ? "Placing Order..."
+                : !productsLoaded
+                  ? "Checking Stock..."
+                  : "Place Order"}
             </button>
           </div>
         </div>

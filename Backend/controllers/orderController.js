@@ -597,21 +597,14 @@ const khaltiRequest = async (path, body) => {
   }
 
   const url = `${getKhaltiBaseUrl()}${path}`;
-  // Official curl samples use "key <secret>". Some dashboard text says "Key".
-  const send = (prefix) =>
-    fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `${prefix} ${secret}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-    });
-
-  let response = await send("key");
-  if (response.status === 401) {
-    response = await send("Key");
-  }
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Key ${secret}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
 
   const raw = await response.text();
   let data = {};
@@ -787,9 +780,18 @@ export const initiateKhaltiPayment = async (req, res) => {
       }
     }
     console.error("Could not initiate Khalti payment:", error);
-    return res.status(error.status || 500).json({
+    const connectionCode = error.cause?.code;
+    const isKhaltiConnectionError = [
+      "UND_ERR_CONNECT_TIMEOUT",
+      "ENOTFOUND",
+      "ECONNREFUSED",
+      "ECONNRESET",
+    ].includes(connectionCode);
+    return res.status(isKhaltiConnectionError ? 502 : error.status || 500).json({
       success: false,
-      message: error.message,
+      message: isKhaltiConnectionError
+        ? `Could not connect to Khalti (${connectionCode}). Check backend outbound HTTPS access and KHALTI_API_URL.`
+        : error.message,
     });
   }
 };

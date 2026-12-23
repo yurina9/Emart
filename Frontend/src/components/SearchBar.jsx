@@ -1,41 +1,58 @@
-import React, { useContext, useEffect, useState } from "react";
+
+import React, { useContext } from "react";
 import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
-import { useLocation } from "react-router-dom";
 
 const SearchBar = () => {
   const { search, setSearch, showSearch, setShowSearch } =
     useContext(ShopContext);
-    const [visible, setVisible] = useState(false)
-    const location = useLocation();
 
-    useEffect(()=>{
-        if (location.pathname.includes('collection')) {
-            setVisible(true)
-        }else{
-            setVisible(false)
-        }
-
-    },[location]);
   return showSearch ? (
-    <div className="border-t border-b bg-gray-50 text-center">
-      <div className="inline-flex items-center border border-gray-400 px-5 py-2 my-5 mx-3 rounded-full w-3/4 sm:w-1/2">
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 outline-none bg-inherit text-sm "
-          type="text"
-          placeholder="Search"
-        />
-        <img src={assets.search_icon} className="w-4" alt="" />
-        
+    <div className="border-t border-b border-gray-200 bg-white py-4 px-4">
+
+      <div className="max-w-2xl mx-auto flex items-center gap-3">
+
+        {/* Search Input */}
+        <div className="flex items-center flex-1 border border-gray-300 rounded-full px-5 py-3 bg-gray-50 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition">
+
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 outline-none bg-transparent text-sm text-gray-800 placeholder-gray-400"
+            type="text"
+            placeholder="Search laptops, smartphones, headphones..."
+          />
+
+          <img
+            src={assets.search_icon}
+            className="w-5 opacity-60"
+            alt="Search"
+          />
+
+        </div>
+
+        {/* Close Button */}
+        <button
+          onClick={() => {
+            setShowSearch(false);
+            setSearch("");
+          }}
+          className="p-2 rounded-full hover:bg-gray-100 transition"
+          aria-label="Close search"
+        >
+          <img
+            src={assets.cross_icon}
+            className="w-4"
+            alt="Close"
+          />
+        </button>
+
       </div>
-      <img
-          onClick={() => setShowSearch(false)}
-          src={assets.cross_icon}
-          className="inline w-3 cursor-pointer"
-          alt=""
-        />
+
+      <p className="text-center text-xs text-gray-400 mt-2">
+        Find your favourite electronics at ElectroMart
+      </p>
+
     </div>
   ) : null;
 };

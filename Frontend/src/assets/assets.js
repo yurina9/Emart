@@ -24,6 +24,8 @@ import banner2 from './banner2.svg'
 import fs1 from './fs1.webp'
 import banner3 from './banner3.svg'
 import bnr from './bnr 3.svg'
+import logo from './logo2.png'
+import banner4 from './banner4.png'
 
 
 export const assets = {
@@ -52,4 +54,6 @@ export const assets = {
     fs1,
     banner3,
     bnr,
+    logo,
+    banner4,
 };

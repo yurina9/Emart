@@ -52,6 +52,7 @@ export const addProduct = async (req, res) => {
 export const listProduct = async (req, res) => {
   try {
     const products = await productModel.find({});
+    res.set("Cache-Control", "no-cache");
     res.json({ success: true, products }); // return even if empty
   } catch (error) {
     console.error(error);

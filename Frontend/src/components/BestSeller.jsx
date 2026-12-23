@@ -1,3 +1,4 @@
+
 import React, { useContext, useEffect, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import Title from "./Title";
@@ -8,33 +9,63 @@ const BestSeller = () => {
   const [bestSeller, setBestSeller] = useState([]);
 
   useEffect(() => {
-    if (products && Array.isArray(products)) {
-      const bestProduct = products.filter((items) => items.bestseller);
-      setBestSeller(bestProduct.slice(0, 5));
+    if (Array.isArray(products)) {
+      const bestProducts = products.filter(
+        (item) => item.bestseller === true
+      );
+
+      setBestSeller(bestProducts.slice(0, 5));
+    } else {
+      setBestSeller([]);
     }
   }, [products]);
 
   return (
-    <div className="my-10">
-      <div className="text-center text-3xl py-8 ">
-        <Title text1={"Best"} text2={"SELLER"} />
-        <p className="w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aperiam
-          blanditiis eos cumque?
+    <section className="my-16 px-4 sm:px-0">
+
+      {/* Section Heading */}
+      <div className="text-center py-8">
+
+        <p className="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-2">
+          Customer Favorites
         </p>
+
+        <div className="text-2xl sm:text-3xl font-semibold">
+          <Title text1="BEST" text2="SELLERS" />
+        </div>
+
+        <p className="max-w-2xl mx-auto mt-4 text-sm sm:text-base text-gray-500 leading-7">
+          Explore the most popular electronics at ElectroMart.
+          Discover products that customers love, from smart devices
+          to everyday tech essentials.
+        </p>
+
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-        {bestSeller.map((items, index) => (
-          <ProductItems
-            key={index}
-            id={items._id}
-            image={items.image}
-            name={items.name}
-            price={items.price}
-          />
-        ))}
-      </div>
-    </div>
+
+      {/* Best Seller Products */}
+      {bestSeller.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 gap-y-7">
+
+          {bestSeller.map((item) => (
+            <ProductItems
+              key={item._id}
+              id={item._id}
+              image={item.image}
+              name={item.name}
+              price={item.price}
+            />
+          ))}
+
+        </div>
+      ) : (
+        <div className="text-center py-10">
+          <p className="text-sm text-gray-500">
+            Popular products will appear here soon.
+          </p>
+        </div>
+      )}
+
+    </section>
   );
 };
 

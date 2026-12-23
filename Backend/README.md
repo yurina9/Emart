@@ -12,6 +12,8 @@ the backend; never put it in a `VITE_` variable or frontend source.
    `FRONTEND_URL=http://localhost:5173` in `Backend/.env`.
 4. Start MongoDB and the backend (`cd Backend; npm run dev`), then start the
    storefront (`cd Frontend; npm run dev`).
+   Backend configuration is loaded from `Backend/.env` even when the server is
+   launched from another working directory.
 5. Sign in, add products to the cart, and select Khalti at checkout. The
    server calculates product prices and the Rs. 100 delivery fee; Khalti
    requires the payment amount to be at least 1000 paisa.

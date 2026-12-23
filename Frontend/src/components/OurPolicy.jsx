@@ -1,29 +1,79 @@
-import React from 'react'
-import { assets } from '../assets/assets'
+
+import React from "react";
+import { assets } from "../assets/assets";
 
 const OurPolicy = () => {
+  const policies = [
+    {
+      icon: assets.exchange_icon,
+      title: "Easy Returns",
+      description:
+        "Simple return and exchange process for eligible products.",
+    },
+    {
+      icon: assets.quality_icon,
+      title: "Quality Electronics",
+      description:
+        "Explore electronics from trusted brands and product categories.",
+    },
+    {
+      icon: assets.support_img,
+      title: "Customer Support",
+      description:
+        "Get assistance whenever you need help with your orders.",
+    },
+  ];
+
   return (
-    <div className='flex flex-col sm:flex-row justify-around gap-12 sm:gap-2 text-center py-20 text-xs sm:text-sm md:text-base text-gray-700'>
-        <div>
-            <img src={assets.exchange_icon} className='w-12 m-auto mb-5' alt="" />
-            <p className='font-semibold'>Easy Exchange Policy</p>
-            <p className='text-gray-400'>We offer hassle free exchange policy</p>
-        </div>
+    <section className="py-16 sm:py-20 px-4">
 
-        <div>
-            <img src={assets.quality_icon} className='w-12 m-auto mb-5' alt="" />
-            <p className='font-semibold'>Seven Days Return Policy</p>
-            <p className='text-gray-400'>We provide seven days free return policy</p>
-        </div>
+      {/* Section Heading */}
+      <div className="text-center mb-12">
+        <p className="text-blue-600 text-sm font-semibold uppercase tracking-widest">
+          Shopping with confidence
+        </p>
 
-        <div>
-            <img src={assets.support_img} className='w-12 m-auto mb-5' alt="" />
-            <p className='font-semibold'>Best customer support</p>
-            <p className='text-gray-400'>We provide 24/7 customer support</p>
-        </div>
-      
-    </div>
-  )
-}
+        <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mt-2">
+          Why Shop With ElectroMart?
+        </h2>
 
-export default OurPolicy
+        <p className="text-gray-500 text-sm mt-3">
+          Making your electronics shopping experience simple and convenient.
+        </p>
+      </div>
+
+      {/* Policy Cards */}
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+
+        {policies.map((policy, index) => (
+          <div
+            key={index}
+            className="flex flex-col items-center text-center p-7 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:border-blue-100 transition duration-300"
+          >
+
+            <div className="w-16 h-16 flex items-center justify-center rounded-full bg-blue-50 mb-5">
+              <img
+                src={policy.icon}
+                className="w-9 h-9 object-contain"
+                alt={policy.title}
+              />
+            </div>
+
+            <h3 className="font-semibold text-gray-800 text-base mb-2">
+              {policy.title}
+            </h3>
+
+            <p className="text-sm text-gray-500 leading-6">
+              {policy.description}
+            </p>
+
+          </div>
+        ))}
+
+      </div>
+
+    </section>
+  );
+};
+
+export default OurPolicy;

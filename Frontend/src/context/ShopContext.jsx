@@ -15,6 +15,7 @@ const ShopContextProvider = ({ children }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [cartItem, setCartItem] = useState({});
   const [products, setProducts] = useState([]);
+  const [productsLoaded, setProductsLoaded] = useState(false);
 
   const [token, setToken] = useState(localStorage.getItem("token") || "");
 
@@ -40,9 +41,12 @@ const ShopContextProvider = ({ children }) => {
   // Fetch products
   const getProductData = async () => {
     try {
-      const res = await axios.get(`${backendUrl}/api/product/list`);
+      const res = await axios.get(`${backendUrl}/api/product/list`, {
+        headers: { "Cache-Control": "no-cache" },
+      });
       if (res.data.success) {
         setProducts(res.data.products);
+        setProductsLoaded(true);
       } else {
         toast.error("Failed to fetch products");
       }
@@ -243,6 +247,7 @@ const ShopContextProvider = ({ children }) => {
 
   const value = {
     products,
+    productsLoaded,
     currency,
     delivery_fee,
     search,

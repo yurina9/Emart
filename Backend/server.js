@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
 import connectDB from "./config/db.js";
 import connectCloudinary from "./config/cloudinary.js";
 import userRouter from "./routes/userRoute.js";
@@ -9,6 +10,8 @@ import cartRouter from "./routes/cartRoute.js";
 import orderRouter from "./routes/orderRoute.js";
 import chatRouter from "./routes/chatRoute.js";
 import inventoryRouter from "./routes/inventoryRoute.js";
+
+dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
 
 // app config
 const app = express();
@@ -25,7 +28,7 @@ app.use(
   cors({
     origin: ["http://localhost:5173", "http://localhost:5174"], // Your frontend URL
     methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization", "token"],
+    allowedHeaders: ["Content-Type", "Authorization", "token", "Cache-Control"],
     credentials: true, // Allow cookies or tokens if needed
   })
 );
