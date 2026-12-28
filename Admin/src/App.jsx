@@ -10,7 +10,7 @@ import Login from "./components/Login";
 import Inventory from "./pages/Inventory";
 import Forecasting from "./pages/Forecasting";
 import { ToastContainer } from "react-toastify";
-import { assets as frontendAssets } from "../../Frontend/src/assets/assets";
+import adminPortalDashboard from "./assets/admin_portal_dashboard.png";
 import axios from "axios";
 
 export const backendUrl = (
@@ -71,9 +71,9 @@ const App = () => {
 
                       <div className="w-full h-[70vh] overflow-hidden">
                         <img
-                          src={frontendAssets.banner2}
+                          src={adminPortalDashboard}
                           alt="Admin portal hero"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                         />
                       </div>
                     </div>

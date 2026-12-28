@@ -6,7 +6,8 @@ import NewsletterBox from "../components/NewsletterBox";
 
 const Contact = () => {
   return (
-    <div>
+    <div className="px-4 sm:px-8 md:px-12">
+
       {/* Page Heading */}
       <div className="text-center text-2xl pt-10 border-t">
         <Title text1={"CONTACT"} text2={"US"} />
@@ -15,65 +16,96 @@ const Contact = () => {
         </p>
       </div>
 
-      {/* Contact Section */}
-      <div className="my-12 flex flex-col justify-center md:flex-row gap-12 mb-28">
-
-        {/* Store Image */}
+      {/* Contact Banner Image */}
+      <div className="my-10">
         <img
           src={assets.contact_img}
-          className="w-full md:max-w-[480px] object-cover rounded-lg"
-          alt="ElectroMart Electronics Store"
+          alt="Contact ElectroMart"
+          className="w-full aspect-[16/9] md:aspect-[21/9] object-cover rounded-2xl shadow-sm"
         />
+      </div>
+
+      {/* Contact Information Heading */}
+      <div className="text-center mb-10">
+        <h2 className="text-2xl font-semibold text-gray-800">
+          Get in Touch
+        </h2>
+        <p className="text-gray-500 text-sm mt-2">
+          We're here to help with your shopping experience.
+        </p>
+      </div>
+
+      {/* Contact Information Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
 
         {/* Store Information */}
-        <div className="flex flex-col justify-center items-start gap-5">
+        <div className="border border-gray-200 rounded-xl p-8 hover:shadow-lg hover:border-blue-200 transition duration-300">
+          <div className="w-12 h-12 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 text-2xl mb-5">
+            <span>📍</span>
+          </div>
 
-          <p className="font-semibold text-xl text-gray-800">
-            ElectroMart Store
-          </p>
+          <h3 className="font-semibold text-lg text-gray-800 mb-4">
+            Our Store
+          </h3>
 
-          <p className="text-gray-500 leading-7">
-            Min Bhawan <br />
+          <p className="text-gray-500 text-sm leading-7">
+            Min Bhawan
+            <br />
             Kathmandu, Nepal
           </p>
-
-          <div className="text-gray-500 leading-7">
-            <p>Phone: +977-9800000000</p>
-            <p>Email: contact@electromart.com</p>
-          </div>
-
-          <div className="border-t w-full pt-5">
-            <p className="font-semibold text-xl text-gray-800 mb-3">
-              Customer Support
-            </p>
-
-            <p className="text-gray-500 leading-7">
-              Have questions about our products, orders, or payments?
-              Our team is here to help you with your shopping experience.
-            </p>
-          </div>
-
-          <div className="border-t w-full pt-5">
-            <p className="font-semibold text-xl text-gray-800 mb-3">
-              Careers at ElectroMart
-            </p>
-
-            <p className="text-gray-500 leading-7">
-              Interested in technology and e-commerce?
-              Explore opportunities to learn, grow, and become
-              part of our team.
-            </p>
-
-            <button className="border border-blue-600 text-blue-600 px-8 py-3 text-sm mt-5 rounded hover:bg-blue-600 hover:text-white transition-all duration-300">
-              Explore Opportunities
-            </button>
-          </div>
-
         </div>
+
+        {/* Contact Details */}
+        <div className="border border-gray-200 rounded-xl p-8 hover:shadow-lg hover:border-blue-200 transition duration-300">
+          <div className="w-12 h-12 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 text-2xl mb-5">
+            <span>✉</span>
+          </div>
+
+          <h3 className="font-semibold text-lg text-gray-800 mb-4">
+            Contact Details
+          </h3>
+
+          <p className="text-gray-500 text-sm leading-7">
+            Phone: +977-9800000000
+            <br />
+            Email: contact@electromart.com
+          </p>
+        </div>
+
+        {/* Customer Support */}
+        <div className="border border-gray-200 rounded-xl p-8 hover:shadow-lg hover:border-blue-200 transition duration-300">
+          <div className="w-12 h-12 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 text-2xl mb-5">
+            <span>🎧</span>
+          </div>
+
+          <h3 className="font-semibold text-lg text-gray-800 mb-4">
+            Customer Support
+          </h3>
+
+          <p className="text-gray-500 text-sm leading-7">
+            Have questions about our products, orders, or payments?
+            We're here to help make your shopping experience easier.
+          </p>
+        </div>
+
+      </div>
+
+      {/* Careers Section */}
+      <div className="bg-blue-50 rounded-2xl px-6 py-12 md:px-16 mb-20 text-center">
+        <h2 className="text-2xl font-semibold text-gray-800">
+          Careers at ElectroMart
+        </h2>
+
+        <p className="text-gray-600 text-sm leading-7 max-w-2xl mx-auto mt-4">
+          Interested in technology and e-commerce?
+          Explore opportunities to learn, grow, and become
+          part of the ElectroMart team.
+        </p>
       </div>
 
       {/* Newsletter */}
       <NewsletterBox />
+
     </div>
   );
 };
